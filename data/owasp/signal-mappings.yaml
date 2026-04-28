@@ -1,0 +1,112 @@
+# Signal Mappings — Scan types and log patterns → OWASP categories
+# Used by Identifier agent to map scanner output and log patterns to OWASP A01–A10
+
+version: "2025"
+
+# Map scan types (SAST, DAST, dependency, etc.) to OWASP categories
+scanTypeMappings:
+  SAST:
+    primaryCategories:
+      - A05   # Injection (SQLi, XSS, command injection)
+      - A04   # Cryptographic failures (hardcoded secrets, weak crypto)
+      - A06   # Insecure design (logic flaws, missing validation)
+      - A08   # Insecure deserialization
+      - A10   # Error handling, stack traces
+    findingTypePatterns:
+      - pattern: "sql.*injection|sqli"
+        category: A05
+      - pattern: "xss|cross.site.script"
+        category: A05
+      - pattern: "command.injection|os.injection"
+        category: A05
+      - pattern: "hardcoded|secret|password"
+        category: A04
+      - pattern: "deserialization|unserialize"
+        category: A08
+      - pattern: "path.traversal|directory.traversal"
+        category: A01
+      - pattern: "xxe|xml.external.entity"
+        category: A05
+
+  DAST:
+    primaryCategories:
+      - A01   # Broken access control (IDOR, auth bypass)
+      - A02   # Security misconfiguration (headers, CORS)
+      - A05   # Injection
+      - A07   # Authentication failures
+    findingTypePatterns:
+      - pattern: "idor|insecure.direct.object.reference"
+        category: A01
+      - pattern: "access.control|authorization"
+        category: A01
+      - pattern: "x-xss-protection|content-type|security.header"
+        category: A02
+      - pattern: "cors|cross.origin"
+        category: A02
+      - pattern: "sql.injection|injection"
+        category: A05
+      - pattern: "session|authentication|auth"
+        category: A07
+
+  dependency:
+    primaryCategories:
+      - A03   # Software supply chain (vulnerable deps)
+      - A08   # Integrity (compromised packages, unsigned)
+    findingTypePatterns:
+      - pattern: "cvss|vulnerability|cve"
+        category: A03
+      - pattern: "outdated|deprecated"
+        category: A03
+      - pattern: "typosquatting|malicious.package"
+        category: A08
+      - pattern: "unsigned|integrity"
+        category: A08
+
+  SBOM:
+    primaryCategories:
+      - A03
+      - A08
+    findingTypePatterns:
+      - pattern: "missing|incomplete"
+        category: A03
+      - pattern: "license|compliance"
+        category: A03
+
+  config:
+    primaryCategories:
+      - A02
+      - A04
+    findingTypePatterns:
+      - pattern: "debug|verbose|trace"
+        category: A02
+      - pattern: "tls|ssl|cipher"
+        category: A04
+      - pattern: "key|secret|credential"
+        category: A04
+
+# Log pattern mappings (SIEM, traces) → OWASP categories
+logPatternMappings:
+  - pattern: "authentication.failed|auth.failure|invalid.credentials"
+    category: A07
+    description: Authentication failure events
+  - pattern: "access.denied|unauthorized|403|401"
+    category: A01
+    description: Access control events
+  - pattern: "sql.error|syntax.error|query.failed"
+    category: A05
+    description: Possible injection attempts
+  - pattern: "path.traversal|../|directory"
+    category: A01
+    description: Path traversal attempts
+  - pattern: "deserialization.error|unmarshal"
+    category: A08
+    description: Deserialization issues
+  - pattern: "certificate.expired|ssl.handshake.failed"
+    category: A04
+    description: TLS/crypto issues
+  - pattern: "missing.audit|audit.disabled|log.disabled"
+    category: A09
+    description: Logging/alerting gaps
+  - pattern: "stack.trace|exception|error.details"
+    category: A10
+    description: Error leakage in logs

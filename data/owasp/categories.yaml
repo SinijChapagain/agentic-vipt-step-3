@@ -1,0 +1,101 @@
+# OWASP Top 10:2025 — Category Definitions
+# Source: https://owasp.org/Top10/2025/
+# Used by Identifier agent to map findings to OWASP categories
+
+version: "2025"
+categories:
+  - id: A01
+    name: Broken Access Control
+    description: Unauthorized access, privilege escalation, IDOR, RBAC/ABAC gaps, access control bypass
+    typicalSignals:
+      - idor
+      - privilege_escalation
+      - path_traversal
+      - forced_browsing
+      - missing_access_control
+
+  - id: A02
+    name: Security Misconfiguration
+    description: Insecure headers, permissive CORS, debug flags, default credentials, unnecessary features enabled
+    typicalSignals:
+      - insecure_headers
+      - cors_misconfiguration
+      - debug_enabled
+      - default_credentials
+      - directory_listing
+
+  - id: A03
+    name: Software Supply Chain Failures
+    description: Vulnerable dependencies, compromised packages, missing provenance, unsigned artifacts
+    typicalSignals:
+      - vulnerable_dependency
+      - compromised_package
+      - missing_sbom
+      - unsigned_artifact
+      - outdated_dependency
+
+  - id: A04
+    name: Cryptographic Failures
+    description: Weak TLS, bad key management, insecure algorithms, missing encryption, sensitive data exposure
+    typicalSignals:
+      - weak_cipher
+      - deprecated_hash
+      - hardcoded_secret
+      - missing_encryption
+      - weak_random
+
+  - id: A05
+    name: Injection
+    description: SQL, NoSQL, OS, LDAP, template injection; untrusted data in commands or queries
+    typicalSignals:
+      - sql_injection
+      - command_injection
+      - xss
+      - ldap_injection
+      - template_injection
+
+  - id: A06
+    name: Insecure Design
+    description: Missing threat modeling, insecure workflows, lack of abuse-case handling, business logic flaws
+    typicalSignals:
+      - missing_validation
+      - logic_flaw
+      - rate_limit_bypass
+      - insecure_workflow
+
+  - id: A07
+    name: Authentication Failures
+    description: MFA gaps, weak session management, token misuse, credential stuffing, session fixation
+    typicalSignals:
+      - weak_password
+      - session_fixation
+      - token_leak
+      - mfa_bypass
+      - credential_stuffing
+
+  - id: A08
+    name: Software or Data Integrity Failures
+    description: CI/CD integrity issues, deserialization flaws, unsigned updates, insecure deserialization
+    typicalSignals:
+      - insecure_deserialization
+      - unsigned_update
+      - ci_cd_integrity
+      - cache_poisoning
+
+  - id: A09
+    name: Security Logging and Alerting Failures
+    description: Missing audit logs, weak detection, no actionable alerts, log injection
+    typicalSignals:
+      - missing_audit_log
+      - log_injection
+      - no_alerting
+      - insufficient_monitoring
+
+  - id: A10
+    name: Mishandling of Exceptional Conditions
+    description: Error leakage, unhandled exceptions, unsafe fallbacks, stack trace exposure
+    typicalSignals:
+      - stack_trace_leak
+      - unhandled_exception
+      - unsafe_fallback
+      - error_message_disclosure

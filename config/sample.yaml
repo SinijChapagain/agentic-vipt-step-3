@@ -1,0 +1,28 @@
+# Agentic VIPT - Sample Configuration
+# Default config file for Step 1 validation
+# LLM settings are read from here; API keys still come from env (OPENAI_API_KEY, etc.)
+
+app:
+  name: agentic-vipt
+  version: 0.1.0-SNAPSHOT
+
+# LLM configuration — provider, model, and options
+# Env vars override for secrets: OPENAI_API_KEY, ANTHROPIC_API_KEY
+llm:
+  provider: ollama          # openai | anthropic | ollama
+#  model: Qwen2.5:7B        # For ollama: exact name from `ollama list` (e.g. qwen2.5:7b, llama3.2)
+  model: llama3.1:8b        # For ollama: exact name from `ollama list` (e.g. qwen2.5:7b, llama3.2)
+  ollama:
+    baseUrl: http://localhost:11434
+  openai:
+    model: gpt-4o          # model id when provider=openai
+  anthropic:
+    model: claude-sonnet-4-20250514  # model id when provider=anthropic
+
+workflow:
+  enabled: true
+  stages:
+    - validate
+    - identify
+    - prioritize
+    - treat

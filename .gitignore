@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+build/
+
+# Kotlin
+*.iml
+.idea/
+out/
+
+# Local config (secrets)
+config/config.yaml
+*.local.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+Notes/Implmentation(deprecated)
